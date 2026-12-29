@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+<defs>
+<linearGradient id="bg" x2=".7" y2="1"><stop stop-color="#e1d8ff"/><stop offset="1" stop-color="#9682ed"/></linearGradient>
+<linearGradient id="shirt" x2="1" y2="1"><stop stop-color="#6553ac"/><stop offset="1" stop-color="#373267"/></linearGradient>
+</defs>
+<circle cx="60" cy="60" r="60" fill="url(#bg)"/>
+<path fill="#211d36" d="M23 93c10-17-3-37 5-59s29-24 36-21c24-7 36 23 31 43-4 21 8 26 5 38-14 16-64 18-77-1Z"/>
+<path fill="url(#shirt)" d="M11 120q3-28 35-32l28-1q28 4 36 33Z"/>
+<path fill="#ea9d79" d="M48 76v10l-6 3q18 29 37 0l-6-3V74Z"/>
+<path fill="#c67860" d="M48 74v9c5 8 18 7 25-2v-9Z"/>
+<path fill="#ffbd92" d="M33 50q-10-3-6 10 2 8 9 7c6 13 16 18 24 18s19-6 24-18q7 1 9-8t-6-10Q90 22 62 22 32 22 33 50Z"/>
+<path fill="#211d36" d="M33 58c-5-14-4-32 8-37 14-6 31-10 41 4 8 9 11 24 4 33l-3-15c-6 1-14-9-16-13-8 8-19 13-30 14Z"/>
+<path fill="none" stroke="#423145" stroke-linecap="round" stroke-width="2.6" d="M42 49q5-3 10-1m16 0q5-2 10 1"/>
+<g fill="#27213d"><ellipse cx="48" cy="56" rx="2.1" ry="3"/><ellipse cx="72" cy="56" rx="2.1" ry="3"/></g>
+<g fill="none" stroke="#362d49" stroke-width="1.85"><rect x="37" y="50.5" width="20" height="13.4" rx="6"/><rect x="63" y="50.5" width="20" height="13.4" rx="6"/><path d="M57 55q3-2 6 0M37 54l-5-3m51 3 5-3"/></g>
+<path fill="none" stroke="#ce795e" stroke-linecap="round" stroke-width="1.8" d="m60 58-2 6 3 1"/>
+<path d="M52 70q8 2 16-1-8 13-16 1" fill="#963e4a"/><path d="M53 70q7 2 14-1-4 6-14 1" fill="white"/>
+<circle cx="32" cy="67" r="2.5" fill="#ffde82"/><circle cx="88" cy="67" r="2.5" fill="#ffde82"/>
+<path d="M41 88q19 24 38 0" fill="none" stroke="#a698f2" stroke-width="3"/>
+<path d="M24 53c-1-53 72-54 72 0" fill="none" stroke="#534b7b" stroke-width="4"/>
+<g fill="#3b3761"><rect x="18" y="48" width="10" height="21" rx="5"/><rect x="92" y="48" width="10" height="21" rx="5"/></g>
+<path d="M96 67q-2 11-18 9" fill="none" stroke="#393250" stroke-width="2.5"/><rect x="71" y="73" width="10" height="5.5" rx="2.75" fill="#342c51"/>
+</svg>

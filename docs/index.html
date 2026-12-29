@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111316">
+<title>Word counts · Pairroom</title>
+<link rel="icon" href="brand.svg">
+<link rel="stylesheet" href="vendor/cm/codemirror.css">
+<link rel="stylesheet" href="room.css">
+<script defer src="vendor/cm/codemirror.js"></script>
+<script defer src="vendor/cm/python.js"></script>
+<script defer src="vendor/cm/closebrackets.js"></script>
+<script defer src="vendor/cm/matchbrackets.js"></script>
+<script defer src="vendor/cm/active-line.js"></script>
+<script defer src="vendor/cm/comment.js"></script>
+<script defer src="room.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+ <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+ <symbol id="i-play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
+ <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+ <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2" fill="currentColor"/></symbol>
+ <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+ <symbol id="i-volume" viewBox="0 0 24 24"><path d="M11 4 5 9H2v6h3l6 5Zm4 5a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+ <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M9 17a7 7 0 0 0-2-4.5 6.6 6.6 0 1 1 10 0 7 7 0 0 0-2 4.5Zm1 4h4"/></symbol>
+ <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7 18-4-7-7-4Z M10 14 21 3"/></symbol>
+ <symbol id="i-reset" viewBox="0 0 24 24"><path d="M3 4v6h6M3.5 10A8.5 8.5 0 1 1 5 17"/></symbol>
+ <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></symbol>
+ <symbol id="i-shrink" viewBox="0 0 24 24"><path d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5"/></symbol>
+ <symbol id="i-cases" viewBox="0 0 24 24"><path d="m3 6 2 2 3-4m3 2h10M3 13l2 2 3-4m3 2h10m-10 7h10M4 20h2"/></symbol>
+ <symbol id="i-terminal" viewBox="0 0 24 24"><path d="m4 6 6 6-6 6m9 0h7"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 6"/></symbol>
+ <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+ <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+ <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.5"/></symbol>
+</svg>
+<header class="top">
+ <div class="brand"><img src="brand.svg" alt="" width="32" height="32">Pairroom</div>
+ <span class="separate"></span><span class="session">Mock interview</span>
+ <div class="space"></div>
+ <button class="timer quiet" id="timer" title="Start timer" aria-label="Start timer"><svg><use href="#i-clock"/></svg><span id="clock">00:00</span><svg class="tiny"><use id="timerIcon" href="#i-play"/></svg></button>
+ <button class="btn" id="finish"><svg><use href="#i-flag"/></svg>Finish<span class="long"> interview</span></button>
+</header>
+<main id="room">
+ <section class="left panel" aria-label="Interview">
+  <article class="task">
+   <div class="heading"><h1>Word counts</h1><span class="level">Easy</span></div>
+   <p>Write <code>word_counts(sentence)</code> to return a dictionary showing how many times each word appears. Ignore case and treat punctuation as spaces.</p>
+   <div class="example">
+    <div><span>Input</span><code>"Hi, hi there!"</code></div>
+    <div><span>Expected</span><code>{"hi": 2, "there": 1}</code></div>
+   </div>
+   <details id="rules"><summary>Input rules</summary><p>Expect English letters, whitespace and punctuation. Return lowercase keys. If there are no words, return <code>{}</code>. Key order doesn’t matter.</p></details>
+  </article>
+  <section class="interview" aria-label="Mock interviewer">
+   <div class="host">
+    <img src="maya.svg" alt="" width="48" height="48">
+    <div><h2>Maya Chen</h2><div class="role">Mock interviewer</div></div>
+    <div class="space"></div>
+    <button class="icon" id="listen" aria-label="Listen to the latest question" title="Listen to the latest question"><svg><use id="voiceIcon" href="#i-volume"/></svg></button>
+   </div>
+   <div id="messages" role="log" aria-live="polite" aria-label="Practice conversation" tabindex="0"></div>
+   <div class="replyBox">
+    <form id="respond">
+     <textarea id="reply" rows="2" maxlength="1800" placeholder="Talk through your approach…" aria-label="Your interview answer"></textarea>
+     <div class="bottomReply">
+      <button type="button" class="quiet hint" id="hint"><svg><use href="#i-lamp"/></svg><span id="hintLabel">Ask for a hint</span></button>
+      <button type="submit" class="icon send" id="send" title="Send answer" aria-label="Send answer" disabled><svg><use href="#i-send"/></svg></button>
+     </div>
+    </form>
+   </div>
+  </section>
+ </section>
+ <section class="workspace" aria-label="Coding workspace">
+  <section class="panel editor" aria-label="Python code editor">
+   <div class="toolbar">
+    <span class="file">
+     <svg viewBox="0 0 32 32" fill="none" stroke="none" aria-hidden="true"><path fill="#66aee9" d="M16 2C9 2 9 4 9 8v2h8v1H6C2 11 2 15 2 17q0 6 6 6h1v-4q0-4 5-4h5q4 0 4-4V6q0-4-7-4Z"/><path fill="#f5cf64" transform="rotate(180 16 16)" d="M16 2C9 2 9 4 9 8v2h8v1H6C2 11 2 15 2 17q0 6 6 6h1v-4q0-4 5-4h5q4 0 4-4V6q0-4-7-4Z"/><circle fill="#17202d" cx="12.8" cy="6.4" r="1.45"/><circle fill="#17202d" cx="19.2" cy="25.6" r="1.45"/></svg>
+     word_counts.py
+    </span>
+    <span class="space"></span>
+    <span id="saved"></span>
+    <button class="icon" id="reset" title="Reset starter code" aria-label="Reset starter code"><svg><use href="#i-reset"/></svg></button>
+    <button class="icon" id="download" title="Download Python file" aria-label="Download Python file"><svg><use href="#i-download"/></svg></button>
+    <button class="icon" id="expand" title="Expand editor" aria-label="Expand editor"><svg><use id="expandIcon" href="#i-expand"/></svg></button>
+   </div>
+   <div class="editBody"><textarea id="code" aria-label="Python source code" spellcheck="false">def word_counts(sentence):
+    # Write your code here
+    pass
+
+
+print(word_counts("Hi, hi there!"))</textarea></div>
+   <div class="actions">
+    <span class="runtime" id="runtime" role="status">Starting Python…</span>
+    <span class="space"></span>
+    <button id="run" class="btn" title="Run code (Ctrl or Command + Enter)"><svg><use href="#i-play"/></svg>Run code</button>
+    <button id="test" class="btn primary" title="Run tests (Ctrl or Command + Shift + Enter)"><svg><use href="#i-cases"/></svg>Run tests</button>
+    <button id="stop" class="btn" hidden><svg><use href="#i-stop"/></svg>Stop</button>
+   </div>
+  </section>
+  <section class="panel output" aria-label="Code results">
+   <div class="tabs">
+    <div role="tablist" aria-label="Results">
+     <button class="tab" id="tabTests" role="tab" aria-selected="true" aria-controls="tests"><svg><use href="#i-cases"/></svg>Test cases</button>
+     <button class="tab" id="tabConsole" role="tab" aria-selected="false" aria-controls="console" tabindex="-1"><svg><use href="#i-terminal"/></svg>Console</button>
+    </div>
+    <span class="space"></span><span id="score" role="status"></span>
+    <button class="quiet add" id="add" title="Add your own test case" aria-label="Add test case"><svg><use href="#i-plus"/></svg><span class="long">Add case</span></button>
+    <button class="quiet" id="clear" hidden>Clear</button>
+   </div>
+   <div id="tests" role="tabpanel" aria-labelledby="tabTests" tabindex="0">
+    <table><thead><tr><th>Input</th><th>Expected</th><th>Your output</th></tr></thead><tbody id="rows"></tbody></table>
+   </div>
+   <div id="console" role="tabpanel" aria-labelledby="tabConsole" hidden tabindex="0"><pre id="stdout" aria-live="polite"></pre><pre id="error" role="alert"></pre></div>
+  </section>
+ </section>
+</main>
+<dialog id="modal">
+ <div class="dialogHead"><h2 id="title"></h2><button id="close" class="icon" aria-label="Close"><svg><use href="#i-x"/></svg></button></div>
+ <div id="body"></div>
+ <div id="controls"></div>
+</dialog>
+<div id="toast" role="status" hidden></div>
+</body></html>
