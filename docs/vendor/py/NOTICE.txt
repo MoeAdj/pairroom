@@ -1,0 +1,1 @@
+The Python runtime is the unmodified Pyodide 0.27.7 browser distribution, source available at https://github.com/pyodide/pyodide/tree/0.27.7 (MPL-2.0). Its Python interpreter and standard library are from CPython, https://github.com/python/cpython (PSF License). See the accompanying license files.
